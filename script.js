@@ -430,7 +430,7 @@ async function initGitHubData() {
               </a>
               ${repo.web_url ? `
               <a href="${repo.web_url}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm uiverse-btn-glass">
-                <i class="fas ${filter === 'game' ? 'fa-play' : 'fa-arrow-up-right-from-square'}"></i> ${filter === 'game' ? 'Live Play' : 'Live Demo'}
+                <i class="fas ${filter === 'game' ? 'fa-play' : (repo.web_url.includes('/releases') ? 'fa-tag' : 'fa-arrow-up-right-from-square')}"></i> ${filter === 'game' ? 'Live Play' : (repo.web_url.includes('/releases') ? 'Releases' : 'Live Demo')}
               </a>` : ''}
             </div>
           </div>
@@ -759,7 +759,7 @@ async function initCommercialData() {
                 </a>
                 ${item.web_url ? `
                 <a href="${item.web_url}" target="_blank" rel="noopener noreferrer" class="btn btn--outline uiverse-btn-glass" style="font-size: 0.8rem; padding: 0.4rem 0.9rem;">
-                  <span class="material-symbols-rounded" style="font-size: 1rem; margin-right: 4px;">language</span> Web App →
+                  <span class="material-symbols-rounded" style="font-size: 1rem; margin-right: 4px;">${item.web_url.includes('/releases') ? 'download' : 'language'}</span> ${item.web_url.includes('/releases') ? 'Releases →' : 'Web App →'}
                 </a>
                 ` : ''}
                 ${item.playstore_url ? `

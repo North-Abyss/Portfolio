@@ -478,6 +478,23 @@ window.PORTFOLIO_DATA = {
   ],
   "projects": [
     {
+      "name": "SoundDeck",
+      "desc": "Native Linux C11 & PipeWire per-app audio router and multi-output mixer in GTK3. Features 0\u2013150% volume & mute sliders, echo-free simultaneous device sharing via pw-loopback (0\u2013500 ms delay sync), Bluetooth auto-apply scene profiles, notification ducking, CLI + daemon over Unix sockets, and pre-built .deb/.rpm/.tar.gz packages.",
+      "url": "https://github.com/North-Abyss/SoundDeck",
+      "web_url": "https://github.com/North-Abyss/SoundDeck/releases",
+      "preview": "https://opengraph.githubassets.com/1/North-Abyss/SoundDeck",
+      "category": "Linux Systems & Audio",
+      "filter": "systems",
+      "tags": [
+        "C11",
+        "PipeWire",
+        "GTK3",
+        "Linux",
+        "CMake",
+        "Audio Router"
+      ]
+    },
+    {
       "name": "Iris-Image",
       "desc": "Direct Pixel Ternary Encoding for image classification using an 8-wire Qutrit (d=3) VQC. Lossless 2\u00b3\u21923\u00b2 radix conversion achieves 33.33% wire reduction and 98.75% test accuracy with only 72 trainable parameters. Includes Quantum SHAP explainability and interactive Flask web UI.",
       "url": "https://github.com/North-Abyss/Iris-Image",
@@ -972,6 +989,36 @@ window.PORTFOLIO_DATA = {
         "CSUM ring entanglement & SHAP explainability"
       ],
       "confidentiality": "Open-Source Research Publication",
+      "is_verified": true
+    },
+    {
+      "id": "sounddeck-linux-audio",
+      "name": "SoundDeck \u2014 Native Linux PipeWire Audio Router",
+      "client": "Open-Source Linux Systems Software",
+      "client_url": "https://github.com/North-Abyss/SoundDeck",
+      "verification_url": "https://github.com/North-Abyss/SoundDeck",
+      "web_url": "https://github.com/North-Abyss/SoundDeck/releases",
+      "role": "Creator & Systems Engineer",
+      "status": "v1.0.0 Released (.deb / .rpm / .tar.gz)",
+      "category": "Linux Systems & PipeWire Audio",
+      "icon": "graphic_eq",
+      "desc": "Native Linux C11/PipeWire per-app audio router and multi-output mixer with GTK3 UI. Supports independent stream routing, 0\u2013150% volume & Ctrl-snap sliders, echo-free multi-device sharing via pw-loopback (0\u2013500 ms delay compensation), Bluetooth scene auto-apply profiles, CLI + sounddeckd daemon over Unix sockets, and native .deb/.rpm releases.",
+      "metrics": "v1.0.0 \u00b7 Native C11 + PipeWire \u00b7 GUI + CLI/Daemon",
+      "tech": [
+        "C11",
+        "PipeWire",
+        "GTK3",
+        "CMake",
+        "Linux",
+        "Bluetooth Profiles"
+      ],
+      "focus_areas": [
+        "Per-app PipeWire stream routing, mute controls, and 0\u2013150% sliders with 5% Ctrl snaps",
+        "Echo-free multi-output sharing using pw-loopback with per-device 0\u2013500 ms delay sliders",
+        "Scene profiles (~/.config/sounddeck/profiles.json) with Bluetooth auto-apply & notification ducking",
+        "Dual-interface architecture: GTK3 List/Color-Coded Grid UI + CLI (sounddeck) & daemon (sounddeckd)"
+      ],
+      "confidentiality": "Open-Source Release (v1.0.0)",
       "is_verified": true
     },
     {
