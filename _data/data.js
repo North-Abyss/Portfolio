@@ -22,6 +22,16 @@ window.PORTFOLIO_DATA = {
   },
   "linkedin_posts": [
     {
+      "id": 41,
+      "title": "SoundDeck v1.1.0: Native Linux C11 + PipeWire + GTK3 Audio Router",
+      "icon": "graphic_eq",
+      "desc": "Built SoundDeck (v1.1.0) in pure C11, PipeWire, and GTK3 to route per-app Linux audio cleanly and sync wired + Bluetooth speakers without echo via pw-loopback --delay (0\u2013500 ms), complete with a GNOME StatusNotifierItem tray, sounddeckd daemon, CLI, and native .deb/.rpm/.tar.gz releases.",
+      "url": "https://www.linkedin.com/posts/yuvaneshks_linux-pipewire-systemsengineering-ugcPost-7533530658757828608-cSz-",
+      "video_frame": "<iframe src=\"https://www.linkedin.com/embed/feed/update/urn:li:activity:7533530659743559681?compact=1\" height=\"399\" style=\"width: 100%; border: none; display: block;\" frameborder=\"0\" allowfullscreen=\"\" title=\"Embedded post\"></iframe>",
+      "meta": "Dec 2026 \u2022 Linux Systems Release",
+      "tag": "Linux PipeWire"
+    },
+    {
       "id": 40,
       "title": "Exploring Qutrits (d=3) for Image Classification: Iris-Image (Quantum Computing)",
       "icon": "memory",
