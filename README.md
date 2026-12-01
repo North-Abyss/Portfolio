@@ -28,7 +28,7 @@ Portfolio/
 ├── Projects.html           # Filterable project gallery (All / Game / Flutter / AI / Systems / Web)
 ├── Commercial.html         # Released Products & client/cloud infrastructure showcase
 ├── Updates.html            # LinkedIn social & technical feed
-├── Contact.html            # Contact form (Formspree), links & JSON/PDF resume downloads
+├── Contact.html            # Pure HTML/JS contact form (mailto:), links & JSON/PDF resume downloads
 ├── 404.html                # Terminal-style GitHub Pages 404 route
 ├── style.css               # High Gloss Mono CSS custom properties & claymorphic UI
 ├── script.js               # Theme sync, nav, typing effect, scroll reveals & dynamic renderers

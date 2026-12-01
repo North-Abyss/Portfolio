@@ -2,10 +2,10 @@
 
 All notable changes to the Yuvanesh KS Portfolio project are documented in this file.
 
-## [1.4.1] - 2026-11-30
+## [1.4.1] - 2026-12-01
 
-### New Systems Release — SoundDeck
-- **SoundDeck Integration:** Added **SoundDeck** (`v1.0.0`, native Linux C11/PipeWire per-app audio router & multi-output mixer in GTK3) to `_data/data.js` (`projects` with `filter: "systems"` and `commercial_projects`), synchronized `Assets/resume-data.json`, and featured the SoundDeck card, keywords, and Schema.org `knowsAbout` entries on `index.html`.
+### New Systems Release — SoundDeck (`v1.1.0`)
+- **SoundDeck Integration:** Added **SoundDeck** (`v1.1.0`, native Linux C11/PipeWire per-app audio router & multi-output mixer in GTK3 with GNOME StatusNotifierItem tray & Quick-Switch UI) to `_data/data.js` (`projects` with `filter: "systems"` and `commercial_projects`), synchronized `Assets/resume-data.json`, and featured the SoundDeck card, keywords, and Schema.org `knowsAbout` entries on `index.html`.
 - **Release CTA Clarity:** Updated `script.js` so `/releases` URLs render as **Releases** / **Releases →** (with release/download icons) rather than `Live Demo` / `Web App →` on `Projects.html` and `Commercial.html`, and refreshed `sitemap.xml` timestamps.
 
 ## [1.4.0] - 2026-11-25

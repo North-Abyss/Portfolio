@@ -241,10 +241,9 @@ function initFilterTabs() {
 // ── Contact Form ──────────────────────────────────────────────────────────────
 
 /**
- * Initializes the Formspree contact form.
- * Handles client-side validation for required fields and email formatting.
- * Uses the Fetch API to submit the form asynchronously without reloading the page,
- * and displays success/error status messages to the user.
+ * Initializes the pure HTML/JS contact form.
+ * Handles client-side validation for required fields and email formatting,
+ * then opens the visitor's default email client via mailto:.
  */
 function initContactForm() {
   var form   = $('#contactForm');

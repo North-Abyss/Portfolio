@@ -479,7 +479,7 @@ window.PORTFOLIO_DATA = {
   "projects": [
     {
       "name": "SoundDeck",
-      "desc": "Native Linux C11 & PipeWire per-app audio router and multi-output mixer in GTK3. Features 0\u2013150% volume & mute sliders, echo-free simultaneous device sharing via pw-loopback (0\u2013500 ms delay sync), Bluetooth auto-apply scene profiles, notification ducking, CLI + daemon over Unix sockets, and pre-built .deb/.rpm/.tar.gz packages.",
+      "desc": "Native Linux C11 & PipeWire per-app audio router and multi-output mixer in GTK3 (v1.1.0). Features 0\u2013150% volume & mute sliders, echo-free simultaneous device sharing via pw-loopback (0\u2013500 ms delay sync), GNOME StatusNotifierItem tray & Quick-Switch UI, Bluetooth auto-apply scene profiles, CLI + daemon over Unix sockets, and .deb/.rpm/.tar.gz packages.",
       "url": "https://github.com/North-Abyss/SoundDeck",
       "web_url": "https://github.com/North-Abyss/SoundDeck/releases",
       "preview": "https://opengraph.githubassets.com/1/North-Abyss/SoundDeck",
@@ -999,11 +999,11 @@ window.PORTFOLIO_DATA = {
       "verification_url": "https://github.com/North-Abyss/SoundDeck",
       "web_url": "https://github.com/North-Abyss/SoundDeck/releases",
       "role": "Creator & Systems Engineer",
-      "status": "v1.0.0 Released (.deb / .rpm / .tar.gz)",
+      "status": "v1.1.0 Released (.deb / .rpm / .tar.gz)",
       "category": "Linux Systems & PipeWire Audio",
       "icon": "graphic_eq",
-      "desc": "Native Linux C11/PipeWire per-app audio router and multi-output mixer with GTK3 UI. Supports independent stream routing, 0\u2013150% volume & Ctrl-snap sliders, echo-free multi-device sharing via pw-loopback (0\u2013500 ms delay compensation), Bluetooth scene auto-apply profiles, CLI + sounddeckd daemon over Unix sockets, and native .deb/.rpm releases.",
-      "metrics": "v1.0.0 \u00b7 Native C11 + PipeWire \u00b7 GUI + CLI/Daemon",
+      "desc": "Native Linux C11/PipeWire per-app audio router and multi-output mixer with GTK3 UI & GNOME StatusNotifierItem tray. Supports independent stream routing, 0\u2013150% volume & Ctrl-snap sliders, echo-free multi-device sharing via pw-loopback (0\u2013500 ms delay compensation), Quick-Switch UI, Bluetooth scene auto-apply profiles, CLI + sounddeckd daemon over Unix sockets, and native .deb/.rpm releases.",
+      "metrics": "v1.1.0 \u00b7 Native C11 + PipeWire \u00b7 GUI + Tray + CLI/Daemon",
       "tech": [
         "C11",
         "PipeWire",
@@ -1018,7 +1018,7 @@ window.PORTFOLIO_DATA = {
         "Scene profiles (~/.config/sounddeck/profiles.json) with Bluetooth auto-apply & notification ducking",
         "Dual-interface architecture: GTK3 List/Color-Coded Grid UI + CLI (sounddeck) & daemon (sounddeckd)"
       ],
-      "confidentiality": "Open-Source Release (v1.0.0)",
+      "confidentiality": "Open-Source Release (v1.1.0)",
       "is_verified": true
     },
     {
