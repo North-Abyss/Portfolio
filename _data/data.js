@@ -1054,35 +1054,6 @@ window.PORTFOLIO_DATA = {
       "is_verified": true
     },
     {
-      "id": "skyprognos-platform",
-      "name": "SkyPrognos \u2014 Aviation Predictive Maintenance",
-      "client": "Open-Source Predictive AI Platform",
-      "client_url": "https://github.com/North-Abyss/SkyPrognos",
-      "verification_url": "https://github.com/North-Abyss/SkyPrognos",
-      "web_url": "https://skyprognos.streamlit.app/",
-      "role": "Solo ML & Systems Engineer",
-      "status": "Live Cloud Demo & Digital Twin",
-      "category": "Aviation Fleet Telemetry & Predictive AI",
-      "icon": "flight",
-      "desc": "Aviation fleet-health command center predicting engine Remaining Useful Life (RUL) using NASA C-MAPSS dataset. Features baseline XGBoost and PyTorch neural models (GRU, Tiny-CNN) for lightweight CPU inference, fleet-wide health ranking, and an idempotent SQLite outbox simulating edge telemetry sync.",
-      "tech": [
-        "Python",
-        "Streamlit",
-        "PyTorch (GRU/CNN)",
-        "XGBoost",
-        "Docker Compose",
-        "SQLite Outbox"
-      ],
-      "focus_areas": [
-        "NASA C-MAPSS FD001 automated data pipeline & RUL clipping",
-        "PyTorch neural network CPU inference optimization (~2.7ms latency)",
-        "Streamlit Digital Twin command center with fleet ranking & mission scheduling",
-        "Store-and-forward edge telemetry simulation with idempotent SQLite outbox"
-      ],
-      "confidentiality": "Open-Source Production AI Platform",
-      "is_verified": true
-    },
-    {
       "id": "universal-ui-themes",
       "name": "Universal UI Themes & Design Tokens",
       "client": "Open-Source Design System",

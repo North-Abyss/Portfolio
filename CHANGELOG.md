@@ -2,6 +2,13 @@
 
 All notable changes to the Yuvanesh KS Portfolio project are documented in this file.
 
+## [1.4.2] - 2026-12-06
+
+### Portfolio Cleanup, Lazy Loading & Lighthouse Accessibility
+- **Removed `SkyPrognos` from Highlights & Released Products:** Replaced `SkyPrognos` in `index.html` featured cards with **SoundDeck (`v1.1.0`)**, removed `skyprognos-platform` from `commercial_projects` in `_data/data.js` (synced to `Assets/resume-data.json`), and updated `Projects.html` metadata/JSON-LD.
+- **Lazy Loading Fix (`script.js`):** Upgraded `initLazyLoading()` to preload remote OpenGraph/Microlink images off-DOM with 1 automatic retry and wider `IntersectionObserver` margins (`300px/450px`), keeping placeholders intact with zero broken images (`naturalWidth === 0` eliminated).
+- **SEO & Accessibility (`100` on Lighthouse):** Fixed `og:image` paths across all 5 HTML pages to `https://north-abyss.github.io/Portfolio/Assets/preview.png`, darkened light-mode `--text-muted` (`#595959`) for WCAG contrast, aligned `nav__logo` `aria-label` (`Yuvanesh KS Home`), fixed heading order (`div.social-preview-title`), and cleaned the footer text (`© 2026 Yuvanesh KS.`).
+
 ## [1.4.1] - 2026-12-01
 
 ### New Systems Release — SoundDeck (`v1.1.0`)

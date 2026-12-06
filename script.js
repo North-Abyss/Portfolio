@@ -414,7 +414,7 @@ async function initGitHubData() {
 
       html += `
         <article class="project-card fade-up glass-panel" data-category="${filter}">
-          <img src="Assets/github-placeholder.png" data-src="${repo.preview}" alt="${repo.name} preview" class="project-card__img lazy-img" loading="lazy" width="600" height="180"
+          <img src="Assets/github-placeholder.png" data-src="${repo.preview}" alt="${repo.name} preview" class="project-card__img lazy-img" width="600" height="180"
                onerror="this.onerror=null; this.src='${fallbackImg}';">
           <div class="project-card__body">
             <div class="project-card__tags">
@@ -514,12 +514,12 @@ async function initUpdatesData() {
             </div>
             ` : `
             <a href="${post.url}" target="_blank" rel="noopener noreferrer" class="social-link-preview" style="display: block; margin-top: 1rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-subtle); text-decoration: none; transition: transform 0.3s; background: var(--bg-surface);">
-                <img src="Assets/Linkedin-Placeholder.png" data-src="${previewImgUrl}" alt="Preview" class="social-preview-image lazy-img" loading="lazy" width="600" height="315" 
+                <img src="Assets/Linkedin-Placeholder.png" data-src="${previewImgUrl}" alt="Preview" class="social-preview-image lazy-img" width="600" height="315" 
                      onerror="this.onerror=null; this.src='Assets/Linkedin-Placeholder.png';" 
                      style="width: 100%; height: auto; aspect-ratio: 1200/630; object-fit: cover; display: block; border-bottom: 1px solid var(--border-subtle);">
                 <div class="social-preview-content" style="padding: 12px;">
                     <small class="social-preview-domain" style="font-size: 0.75rem; color: var(--text-300); text-transform: lowercase; display: block; margin-bottom: 4px;">linkedin.com</small>
-                    <h4 class="social-preview-title" style="font-size: 0.95rem; font-weight: 600; color: var(--text-100); margin: 0;">View on LinkedIn</h4>
+                    <div class="social-preview-title" style="font-size: 0.95rem; font-weight: 600; color: var(--text-100); margin: 0;">View on LinkedIn</div>
                 </div>
             </a>
             `}
@@ -643,40 +643,63 @@ function initLazyLoading() {
   const lazyImages = $$('img.lazy-img');
   if (!lazyImages.length) return;
 
-  const imageObserver = new IntersectionObserver(function(entries, observer) {
-    let delayCounter = 0;
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        const img = entry.target;
-        
-        const loadImg = () => {
-          if (img.dataset.src) {
-            if (!img.onerror) {
-              img.onerror = function() {
-                this.onerror = null;
-                this.src = this.classList.contains('social-preview-image')
-                  ? 'Assets/Linkedin-Placeholder.png'
-                  : 'Assets/github-placeholder.png';
-              };
-            }
-            img.src = img.dataset.src;
-            img.classList.remove('lazy-img');
-          }
-        };
+  let loadIndex = 0;
 
-        if (navigator.onLine) {
-          setTimeout(loadImg, delayCounter * 150);
-          delayCounter++;
-        } else {
-          window.addEventListener('online', loadImg, { once: true });
+  const loadImg = (img) => {
+    const targetSrc = img.dataset.src;
+    if (!targetSrc || img.dataset.loaded === '1') return;
+    img.dataset.loaded = '1';
+    img.classList.remove('lazy-img');
+
+    const fallback = img.classList.contains('social-preview-image')
+      ? 'Assets/Linkedin-Placeholder.png'
+      : 'Assets/github-placeholder.png';
+
+    // Preload off-DOM so the visible placeholder never breaks on HTTP 429/timeout
+    const attemptLoad = (url, allowRetry) => {
+      const preloader = new Image();
+      preloader.onload = () => {
+        if (preloader.naturalWidth > 0) {
+          img.src = url;
         }
-        
-        observer.unobserve(img);
+      };
+      preloader.onerror = () => {
+        if (allowRetry) {
+          setTimeout(() => attemptLoad(url, false), 1800);
+        } else if (!img.getAttribute('src')) {
+          img.src = fallback;
+        }
+      };
+      preloader.src = url;
+    };
+
+    attemptLoad(targetSrc, true);
+  };
+
+  if (!('IntersectionObserver' in window)) {
+    lazyImages.forEach(loadImg);
+    return;
+  }
+
+  const imageObserver = new IntersectionObserver(function(entries, observer) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      const img = entry.target;
+      img.classList.remove('lazy-img');
+      observer.unobserve(img);
+
+      if (navigator.onLine) {
+        const delay = (loadIndex++) * 160;
+        setTimeout(() => loadImg(img), delay);
+      } else {
+        window.addEventListener('online', () => loadImg(img), { once: true });
       }
     });
-  }, { rootMargin: '0px 0px 50px 0px' });
+  }, { rootMargin: '300px 0px 450px 0px' });
 
   lazyImages.forEach(function(img) {
+    if (img.dataset.lazyBound === '1') return;
+    img.dataset.lazyBound = '1';
     imageObserver.observe(img);
   });
 }
