@@ -1,41 +1,43 @@
 #!/usr/bin/env bash
 
 # ==============================================================================
-# Git Commit & Sync Script (Universal v0.6.0 - Portfolio)
-# Syncs local repository with remote GitHub Pages branch cleanly.
+# Git Commit & Sync Script (Universal v0.6.0)
+# Syncs local repository with remote and optionally triggers Cloud CI/CD & Deploys
 # Usage: ./git-sync.sh [options]
 # Options:
-#   --sync                  Non-interactive mode (commit & push only)
+#   --sync                  Non-interactive mode (commit & push only, skip CI prompts)
 #   -m, --message "msg"     Commit message (auto-timestamps if left blank)
 #   -b, --branch "branch"   Target branch (defaults to current branch)
 #   -t, --tag "tag"         Release tag to push (e.g., v1.0.0)
-#   -d, --deploy            Fast-path: empty commit + push to trigger GitHub Pages/CI
+#   -d, --deploy            Fast-path: empty commit + push to trigger deploy pipeline
 #   -f, --force-deploy      Deploy without confirmation prompt
-#   --skip-ci               Append [skip ci] to commit message
-#   --watch                 Watch streaming GitHub Pages / Actions logs via gh CLI
+#   --deploy-web            Trigger Web Deploy pipeline
 #   -h, --help              Show help message
 #   -v, --version           Show script version
 # ==============================================================================
 
 set -e
 
+# Output Colors
 GREEN='\033[0;32m'
 BLUE='\033[0;34m'
 YELLOW='\033[1;33m'
 RED='\033[0;31m'
 BOLD='\033[1m'
-NC='\033[0m'
+NC='\033[0m' # No Color
 
 VERSION="v0.6.0"
 SYNC_ONLY=false
 COMMIT_MSG=""
 TARGET_BRANCH=""
 RELEASE_TAG=""
+DEPLOY_WEB=""
 DEPLOY_FAST=false
 FORCE_DEPLOY=false
 SKIP_CI=false
 WATCH_CI=false
 
+# Parse Command-Line Arguments
 while [[ "$#" -gt 0 ]]; do
     case "$1" in
         --sync)
@@ -78,6 +80,10 @@ while [[ "$#" -gt 0 ]]; do
             FORCE_DEPLOY=true
             shift
             ;;
+        --deploy-web)
+            DEPLOY_WEB="y"
+            shift
+            ;;
         --skip-ci)
             SKIP_CI=true
             shift
@@ -100,7 +106,8 @@ while [[ "$#" -gt 0 ]]; do
             echo "  -t, --tag <tag>       Create and push a release tag (e.g. v1.0.0)"
             echo "  -d, --deploy          Fast-path: empty commit + push to trigger deploy pipeline"
             echo "  -f, --force-deploy    Deploy without confirmation prompt"
-            echo "  --skip-ci             Append [skip ci] to avoid triggering GitHub Pages build"
+            echo "  --deploy-web          Trigger automated web deployment tag"
+            echo "  --skip-ci             Append [skip ci] to avoid triggering cloud CI builds"
             echo "  --watch               Watch streaming CI logs via gh CLI after push"
             echo "  -v, --version         Display script version"
             echo "  -h, --help            Display this help dialog"
@@ -114,12 +121,13 @@ while [[ "$#" -gt 0 ]]; do
     esac
 done
 
+# Ensure we are inside a Git repository
 if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     echo -e "${RED}Error: Not inside a Git repository. Run 'git init' first.${NC}"
     exit 1
 fi
 
-echo -e "${BLUE}=== Starting Portfolio Sync (${VERSION}) ===${NC}"
+echo -e "${BLUE}=== Starting Repository Sync (${VERSION}) ===${NC}"
 
 # 1. Branch Resolution
 current_branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "main")
@@ -172,18 +180,15 @@ fi
 has_remote=$(git remote 2>/dev/null || true)
 
 if [[ -n "$has_remote" ]]; then
-    if git ls-remote --exit-code --heads origin "$TARGET_BRANCH" >/dev/null 2>&1; then
-        echo -e "${BLUE}Fetching and rebasing with origin/$TARGET_BRANCH...${NC}"
-        git fetch origin "$TARGET_BRANCH" --tags
-        git pull --rebase origin "$TARGET_BRANCH"
-    else
-        echo -e "${YELLOW}Remote branch 'origin/$TARGET_BRANCH' does not exist yet; pushing new branch.${NC}"
-    fi
+    echo -e "${BLUE}Fetching and rebasing with origin/$TARGET_BRANCH...${NC}"
+    git fetch origin "$TARGET_BRANCH" --tags 2>/dev/null || true
+    git pull --rebase origin "$TARGET_BRANCH" 2>/dev/null || true
 
     echo -e "${BLUE}Pushing to origin/$TARGET_BRANCH...${NC}"
-    git push -u origin "$TARGET_BRANCH"
+    git push origin "$TARGET_BRANCH"
     echo -e "${GREEN}✓ Successfully synced with origin/$TARGET_BRANCH!${NC}"
 
+    # Watch CI run if requested
     if [[ "$WATCH_CI" == true ]]; then
         if command -v gh >/dev/null 2>&1; then
             echo -e "${BLUE}Checking for GitHub Actions workflow run...${NC}"
@@ -203,11 +208,12 @@ else
     echo -e "${YELLOW}Notice: No remote configured. Local commit succeeded.${NC}"
 fi
 
+# Exit early if running in non-interactive sync mode
 if [[ "$SYNC_ONLY" == true ]]; then
     exit 0
 fi
 
-# Deploy Fast-Path: empty commit + push to trigger GitHub Pages / Actions rebuild
+# Deploy Fast-Path: empty commit + push to trigger deploy pipeline (e.g. gh run watch)
 if [[ "$DEPLOY_FAST" == true ]]; then
     if [[ "$FORCE_DEPLOY" != true ]]; then
         read -r -p "Trigger deploy pipeline on $TARGET_BRANCH? (y/n) [y]: " deploy_confirm
@@ -217,12 +223,12 @@ if [[ "$DEPLOY_FAST" == true ]]; then
         fi
     fi
     echo -e "${BLUE}Creating deploy trigger commit...${NC}"
-    git commit --allow-empty -m "deploy: trigger GitHub Pages $(date '+%d-%b-%Y %H:%M')"
+    git commit --allow-empty -m "deploy: trigger pipeline $(date '+%d-%b-%Y %H:%M')"
     if [[ -n "$has_remote" ]]; then
         git push origin "$TARGET_BRANCH"
         echo -e "${GREEN}✓ Deploy commit pushed to origin/$TARGET_BRANCH!${NC}"
         if command -v gh >/dev/null 2>&1; then
-            echo -e "${BLUE}Watching for GitHub Actions workflow...${NC}"
+            echo -e "${BLUE}Watching for CI/deploy workflow...${NC}"
             sleep 3
             latest_run=$(gh run list --branch "$TARGET_BRANCH" --limit 1 --json databaseId --jq '.[0].databaseId' 2>/dev/null || true)
             if [[ -n "$latest_run" ]]; then
@@ -234,7 +240,7 @@ if [[ "$DEPLOY_FAST" == true ]]; then
 fi
 
 # 4. Optional Release Tagging
-echo -e "\n${YELLOW}--- Release Tag ---${NC}"
+echo -e "\n${YELLOW}--- Release Pipeline ---${NC}"
 if [[ -z "$RELEASE_TAG" ]]; then
     read -r -p "Do you want to publish a release tag now? (y/n) [n]: " trigger_release
 else
@@ -270,6 +276,24 @@ if [[ "${trigger_release,,}" == "y" ]]; then
                 echo -e "${GREEN}✓ Release tag '$RELEASE_TAG' created locally.${NC}"
             fi
         fi
+    fi
+fi
+
+# 5. Optional Web Deployment Trigger
+echo -e "\n${YELLOW}--- Web Deployment Pipeline ---${NC}"
+if [[ -z "$DEPLOY_WEB" ]]; then
+    read -r -p "Trigger Cloud Web Deployment? (y/n) [n]: " deploy_prompt
+    DEPLOY_WEB=${deploy_prompt:-"n"}
+fi
+
+if [[ "${DEPLOY_WEB,,}" == "y" ]]; then
+    web_tag="web-deploy-$(date +%Y%m%d-%H%M%S)"
+    git tag "$web_tag"
+    if [[ -n "$has_remote" ]]; then
+        git push origin "$web_tag"
+        echo -e "${GREEN}✓ Web deployment triggered via tag '$web_tag'!${NC}"
+    else
+        echo -e "${GREEN}✓ Web deployment tag '$web_tag' created locally.${NC}"
     fi
 fi
 

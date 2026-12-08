@@ -1,6 +1,7 @@
 # ==============================================================================
-# .agentignore — AI Agent Context Shielding (Portfolio)
-# Prevents token burn across Antigravity, Zed, Claude Code, and Cursor
+# .agentignore — Universal AI Agent Context Shielding Configuration
+# Prevents token waste across Claude Code, Antigravity, Cline, and Copilot
+# by ignoring lockfiles, compiled outputs, transient logs, and binary data.
 # ==============================================================================
 
 # --- Secrets & Environment ---
@@ -10,28 +11,81 @@
 *.pem
 *.key
 credentials.json
+service_account.json
 
-# --- Portfolio Local / Scratch / Legacy Directories ---
-tmp/
-workspace/
-old/
-social-data/
-.playwright-mcp/
-*.log
-scratch/
+# --- Dependency Lockfiles ---
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+Cargo.lock
+poetry.lock
+Pipfile.lock
+composer.lock
 
-# --- Build & Package Caches ---
-_site/
-.sass-cache/
-.jekyll-cache/
+# --- Dependencies & Package Trees ---
 node_modules/
+jspm_packages/
+bower_components/
+vendor/
+
+# --- Compiled Builds & Distribution ---
+dist/
+build/
+out/
+.output/
+.next/
+.nuxt/
+target/
+bin/
+obj/
+HMS-dist/
+*-dist/
+
+# --- Python & Language Caches ---
 __pycache__/
 *.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .venv/
 venv/
+env/
 
-# --- Heavy Media & Archives ---
+# --- Transient Workspaces & Audit Dumps ---
+workspace/audit/
+workspace/docs/
+workspace/tmp/
+workspace/archive/
+workspace/repos/
+docs/archive/
+docs/logs/
+*.log
+.playwright-mcp/
+coverage/
+.nyc_output/
+
+# --- Databases & Binary Data ---
+*.sqlite
+*.sqlite3
+*.db
+*.bin
+pb_data/
+workspace/pb_data/
+
+# --- Heavy Media & Installers ---
 *.mp4
 *.webm
 *.zip
 *.tar.gz
+*.iso
+*.AppImage
+*.deb
+*.exe
+*.msi
+*.dmg
+
+# --- Portfolio Legacy Local Scratch ---
+tmp/
+old/
+social-data/
