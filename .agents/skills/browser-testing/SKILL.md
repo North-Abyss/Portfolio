@@ -3,25 +3,29 @@ name: browser-testing
 description: Autonomous browser verification skill using headless Chromium/Playwright or curl to test local static pages, capture screenshots, and detect console errors.
 ---
 
-# Autonomous Browser Testing Skill (Portfolio)
+# Autonomous Browser Testing Skill
 
-Use this skill when verifying static HTML/CSS/JS edits, responsive layouts, theme switching, or data rendering.
+Verify static pages, responsive layouts, and interactive UI flows deterministically.
 
-## How It Works
-1. Start a temporary local HTTP server in the background:
-   ```bash
-   python3 -m http.server 8080 &
-   SERVER_PID=$!
-   ```
-2. Run the web verification script:
-   ```bash
-   ./scripts/dev/verify_web.sh http://localhost:8080
-   ```
-3. Stop the temporary server (`kill $SERVER_PID`).
-4. **Storage Policy:** Save screenshots and HTML dumps strictly inside `tmp/audit/` (git-ignored).
+## Golden Rules
 
-## Verification Checklist
-- [ ] HTTP 200 on initial page load (`index.html`, `Projects.html`, `Commercial.html`, `Updates.html`, `Contact.html`).
-- [ ] Zero unhandled JavaScript exceptions in browser console.
-- [ ] Both dark and light modes render without flash or broken tokens.
-- [ ] All artifacts kept strictly inside `tmp/audit/`.
+1. **Launch & Verify:** Start local server (`python3 -m http.server 8080 &`) and run `./scripts/dev/verify_web.sh http://localhost:8080` (or Chrome DevTools / Playwright MCP).
+2. **Mandatory Artifact Storage:** Save ALL screenshots, recordings, and console logs strictly to:
+   - `workspace/audit/<timestamp>_<view>.png`
+   - `workspace/audit/web_console.log`
+3. **Zero Media Leaks:** Never write media or log files to repository root or tracked asset directories.
+4. **Cleanup Hygiene:** Purge temporary audit media inside `workspace/audit/` after verification.
+
+## Verification Gate
+
+```bash
+./scripts/dev/verify_web.sh http://localhost:8080
+```
+
+- [ ] HTTP 200 on load and zero unhandled JavaScript console exceptions.
+- [ ] Key UI elements present; lazy loading & theme toggle behave cleanly.
+- [ ] All screenshots/logs confined inside `workspace/audit/`.
+
+## References
+
+- Structured Audit Report Protocol & viewport templates: [references/audit_report_template.md](references/audit_report_template.md)

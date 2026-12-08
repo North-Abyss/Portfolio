@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# .githooks/pre-commit
+# Zero-dependency pre-commit quality gate for Yuvanesh KS Portfolio.
+# Activate with: git config core.hooksPath .githooks
+# ==============================================================================
+
+set -e
+
+ROOT_DIR="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+cd "$ROOT_DIR"
+
+echo "Running Portfolio Pre-Commit Gate..."
+python3 scripts/dev/verify_portfolio.py

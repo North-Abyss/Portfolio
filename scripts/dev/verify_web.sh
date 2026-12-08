@@ -2,14 +2,15 @@
 
 # ==============================================================================
 # Static Web Verification Helper (Portfolio)
-# Tests local/live HTTP responses and checks for console errors via Playwright,
-# saving scratch outputs strictly to tmp/audit/.
+# Tests local/live HTTP responses, verifies HTML/Playwright console errors,
+# and writes slim logs + screenshots strictly inside workspace/audit/.
 # ==============================================================================
 
 set -e
 
 URL="${1:-http://localhost:8080}"
-OUTPUT_DIR="tmp/audit"
+OUTPUT_DIR="workspace/audit"
+CONSOLE_LOG="$OUTPUT_DIR/web_console.log"
 mkdir -p "$OUTPUT_DIR"
 
 echo "Verifying web application at $URL..."
@@ -31,25 +32,34 @@ from playwright.sync_api import sync_playwright
 
 url = "$URL"
 screenshot_path = "$OUTPUT_DIR/browser_screenshot.png"
+log_path = "$CONSOLE_LOG"
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
-    page = browser.new_page()
+    page = browser.new_page(viewport={"width": 1280, "height": 720})
     errors = []
-    page.on("pageerror", lambda err: errors.append(str(err)))
+    page.on("pageerror", lambda err: errors.append(f"[pageerror] {err}"))
+    page.on("console", lambda msg: errors.append(f"[{msg.type}] {msg.text}") if msg.type == "error" else None)
 
-    page.goto(url)
+    page.goto(url, wait_until="networkidle")
     page.screenshot(path=screenshot_path)
-    title = page.title()
-    print(f"Page Title: {title}")
+    print(f"Page Title: {page.title()}")
     browser.close()
 
-if errors:
-    print(f"Console errors detected: {errors}")
+unique_errors = list(dict.fromkeys(errors))
+with open(log_path, "w", encoding="utf-8") as fh:
+    fh.write("\n".join(unique_errors) + ("\n" if unique_errors else ""))
+
+if unique_errors:
+    print(f"{len(unique_errors)} console/page error(s) detected (saved to {log_path}):")
+    for line in unique_errors[:5]:
+        print(f"   - {line[:220]}")
+    if len(unique_errors) > 5:
+        print(f"   ... ({len(unique_errors) - 5} more in {log_path})")
     sys.exit(1)
-else:
-    print(f"Screenshot captured: {screenshot_path}")
-    print("Zero browser console errors!")
+
+print(f"Screenshot captured: {screenshot_path}")
+print("Zero browser console errors!")
 EOF
 else
     curl -s "$URL" > "$OUTPUT_DIR/page_dump.html"

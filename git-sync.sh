@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # ==============================================================================
-# Git Commit & Sync Script (Universal v0.5.0 - Portfolio)
+# Git Commit & Sync Script (Universal v0.6.0 - Portfolio)
 # Syncs local repository with remote GitHub Pages branch cleanly.
 # Usage: ./git-sync.sh [options]
 # Options:
@@ -9,6 +9,8 @@
 #   -m, --message "msg"     Commit message (auto-timestamps if left blank)
 #   -b, --branch "branch"   Target branch (defaults to current branch)
 #   -t, --tag "tag"         Release tag to push (e.g., v1.0.0)
+#   -d, --deploy            Fast-path: empty commit + push to trigger GitHub Pages/CI
+#   -f, --force-deploy      Deploy without confirmation prompt
 #   --skip-ci               Append [skip ci] to commit message
 #   --watch                 Watch streaming GitHub Pages / Actions logs via gh CLI
 #   -h, --help              Show help message
@@ -24,11 +26,13 @@ RED='\033[0;31m'
 BOLD='\033[1m'
 NC='\033[0m'
 
-VERSION="v0.5.0"
+VERSION="v0.6.0"
 SYNC_ONLY=false
 COMMIT_MSG=""
 TARGET_BRANCH=""
 RELEASE_TAG=""
+DEPLOY_FAST=false
+FORCE_DEPLOY=false
 SKIP_CI=false
 WATCH_CI=false
 
@@ -39,16 +43,40 @@ while [[ "$#" -gt 0 ]]; do
             shift
             ;;
         -m|--message)
-            COMMIT_MSG="$2"
-            shift 2
+            if [[ -n "${2:-}" && ! "$2" =~ ^- ]]; then
+                COMMIT_MSG="$2"
+                shift 2
+            else
+                echo -e "${RED}Error: -m/--message requires a value.${NC}"
+                exit 1
+            fi
             ;;
         -b|--branch)
-            TARGET_BRANCH="$2"
-            shift 2
+            if [[ -n "${2:-}" && ! "$2" =~ ^- ]]; then
+                TARGET_BRANCH="$2"
+                shift 2
+            else
+                echo -e "${RED}Error: -b/--branch requires a value.${NC}"
+                exit 1
+            fi
             ;;
         -t|--tag)
-            RELEASE_TAG="$2"
-            shift 2
+            if [[ -n "${2:-}" && ! "$2" =~ ^- ]]; then
+                RELEASE_TAG="$2"
+                shift 2
+            else
+                echo -e "${RED}Error: -t/--tag requires a value.${NC}"
+                exit 1
+            fi
+            ;;
+        -d|--deploy)
+            DEPLOY_FAST=true
+            shift
+            ;;
+        -f|--force-deploy)
+            DEPLOY_FAST=true
+            FORCE_DEPLOY=true
+            shift
             ;;
         --skip-ci)
             SKIP_CI=true
@@ -70,6 +98,8 @@ while [[ "$#" -gt 0 ]]; do
             echo "  -m, --message <msg>   Commit message (defaults to timestamp if blank)"
             echo "  -b, --branch <branch> Target branch (defaults to current active branch)"
             echo "  -t, --tag <tag>       Create and push a release tag (e.g. v1.0.0)"
+            echo "  -d, --deploy          Fast-path: empty commit + push to trigger deploy pipeline"
+            echo "  -f, --force-deploy    Deploy without confirmation prompt"
             echo "  --skip-ci             Append [skip ci] to avoid triggering GitHub Pages build"
             echo "  --watch               Watch streaming CI logs via gh CLI after push"
             echo "  -v, --version         Display script version"
@@ -101,7 +131,10 @@ if [[ -z "$TARGET_BRANCH" ]]; then
         echo -e "${YELLOW}Available local branches:${NC}"
         git branch --format="  %(refname:short)" 2>/dev/null || echo "  $current_branch"
         echo ""
-        read -p "Target branch [$current_branch]: " user_branch
+        echo -e "${YELLOW}Remote tracking branches:${NC}"
+        git branch -r --format="  %(refname:short)" 2>/dev/null | head -15 || true
+        echo ""
+        read -r -p "Target branch [$current_branch]: " user_branch
         TARGET_BRANCH=${user_branch:-$current_branch}
     fi
 fi
@@ -120,7 +153,7 @@ if [[ -n "$(git status --porcelain)" ]]; then
         if [[ "$SYNC_ONLY" == true ]]; then
             COMMIT_MSG="sync: automated update $(date '+%d-%b-%Y %H:%M')"
         else
-            read -p "Enter commit message (leave blank for auto-timestamp): " user_msg
+            read -r -p "Enter commit message (leave blank for auto-timestamp): " user_msg
             COMMIT_MSG=${user_msg:-"$(date '+%d-%b-%Y-T-%H:%M')"}
         fi
     fi
@@ -174,23 +207,49 @@ if [[ "$SYNC_ONLY" == true ]]; then
     exit 0
 fi
 
+# Deploy Fast-Path: empty commit + push to trigger GitHub Pages / Actions rebuild
+if [[ "$DEPLOY_FAST" == true ]]; then
+    if [[ "$FORCE_DEPLOY" != true ]]; then
+        read -r -p "Trigger deploy pipeline on $TARGET_BRANCH? (y/n) [y]: " deploy_confirm
+        if [[ "${deploy_confirm,,}" =~ ^(n|no)$ ]]; then
+            echo -e "${YELLOW}Deploy cancelled.${NC}"
+            exit 0
+        fi
+    fi
+    echo -e "${BLUE}Creating deploy trigger commit...${NC}"
+    git commit --allow-empty -m "deploy: trigger GitHub Pages $(date '+%d-%b-%Y %H:%M')"
+    if [[ -n "$has_remote" ]]; then
+        git push origin "$TARGET_BRANCH"
+        echo -e "${GREEN}✓ Deploy commit pushed to origin/$TARGET_BRANCH!${NC}"
+        if command -v gh >/dev/null 2>&1; then
+            echo -e "${BLUE}Watching for GitHub Actions workflow...${NC}"
+            sleep 3
+            latest_run=$(gh run list --branch "$TARGET_BRANCH" --limit 1 --json databaseId --jq '.[0].databaseId' 2>/dev/null || true)
+            if [[ -n "$latest_run" ]]; then
+                gh run watch "$latest_run" || true
+            fi
+        fi
+    fi
+    exit 0
+fi
+
 # 4. Optional Release Tagging
 echo -e "\n${YELLOW}--- Release Tag ---${NC}"
 if [[ -z "$RELEASE_TAG" ]]; then
-    read -p "Do you want to publish a release tag now? (y/n) [n]: " trigger_release
+    read -r -p "Do you want to publish a release tag now? (y/n) [n]: " trigger_release
 else
     trigger_release="y"
 fi
 
 if [[ "${trigger_release,,}" == "y" ]]; then
     if [[ -z "$RELEASE_TAG" ]]; then
-        read -p "Enter version tag (e.g. v1.0.0): " RELEASE_TAG
+        read -r -p "Enter version tag (e.g. v1.0.0): " RELEASE_TAG
     fi
 
     if [[ -n "$RELEASE_TAG" ]]; then
         if git rev-parse -q --verify "refs/tags/$RELEASE_TAG" >/dev/null; then
             echo -e "${RED}Warning: Tag '$RELEASE_TAG' already exists!${NC}"
-            read -p "Do you want to overwrite it? (y/n) [n]: " replace_tag
+            read -r -p "Do you want to overwrite it? (y/n) [n]: " replace_tag
             if [[ "${replace_tag,,}" == "y" ]]; then
                 git tag -d "$RELEASE_TAG" 2>/dev/null || true
                 if [[ -n "$has_remote" ]]; then

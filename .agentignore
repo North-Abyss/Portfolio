@@ -13,9 +13,11 @@ credentials.json
 
 # --- Portfolio Local / Scratch / Legacy Directories ---
 tmp/
+workspace/
 old/
 social-data/
 .playwright-mcp/
+*.log
 scratch/
 
 # --- Build & Package Caches ---

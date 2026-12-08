@@ -2,7 +2,7 @@
   "safety-gate": {
     "PreToolUse": [
       {
-        "matcher": "run_command",
+        "matcher": "run_command|shell|execute_command",
         "hooks": [
           {
             "type": "command",

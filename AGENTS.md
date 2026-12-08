@@ -16,12 +16,12 @@ You are working on **Yuvanesh KS Portfolio** (`north-abyss.github.io/Portfolio/`
 4. **Update Records & Sync:** Document notable updates in [CHANGELOG.md](CHANGELOG.md) and [agent-memory.md](agent-memory.md), then commit and push via [`git-sync.sh`](git-sync.sh) (`./git-sync.sh --sync -m "<type>: <description>"`).
 
 ### Ask First
-- Destructive shell or git commands (`git reset --hard`, `git clean`, `rm -rf` outside `tmp/`, force-push) or adding build toolchains/frameworks.
+- Destructive shell or git commands (`git reset --hard`, `git clean`, `rm -rf` outside `workspace/`, force-push) or adding build toolchains/frameworks.
 
 ### Never Do
 1. **No Framework Bloat:** Keep pure Vanilla HTML/CSS/JS — do not add React, Tailwind, Vite, or bundlers unless explicitly approved.
 2. **No Hardcoded Colors in UI:** Reuse High Gloss Mono CSS custom properties in [`style.css`](style.css) (preserving dark/light theme parity).
-3. **No Root Scratch Pollution:** Place temporary scripts, captures, or test outputs strictly inside [`tmp/`](tmp/) (git-ignored).
+3. **No Root Scratch Pollution:** Place temporary scripts, captures, or audit outputs strictly inside [`workspace/`](workspace/) (`workspace/tmp/`, `workspace/audit/`, git-ignored).
 4. **Preserve Authorship:** Attribution and canonical links remain **Yuvanesh KS** (`@North-Abyss`).
 
 ---
@@ -34,6 +34,6 @@ If a check or script fails **two consecutive times** on the same root cause, sto
 ## 3. Essential Repo Layout & Skills
 - Root Pages & Code: `index.html`, `Projects.html`, `Commercial.html`, `Updates.html`, `Contact.html`, `404.html`, `style.css`, `script.js`, `robots.txt`, `sitemap.xml`
 - Data & Assets: `_data/data.js`, `Assets/` (`Resume.pdf`, `resume-data.json`, fallback images)
-- Tooling & Hooks: `git-sync.sh`, `scripts/dev/` (`verify_web.sh`, `hook_safety_gate.py`), `.agents/hooks.json`, `.agentignore`
-- On-Demand Skills (`.agents/skills/`): `browser-testing`, `code-review`
-- Scratchpad (git-ignored): `tmp/`
+- Tooling & Hooks: `git-sync.sh` (`v0.6.0`), `.pt-profile` (`showcase`), `.githooks/pre-commit`, `scripts/dev/` (`apply_profile.sh`, `verify_portfolio.py`, `verify_web.sh`, `hook_safety_gate.py`), `.agents/hooks.json`, `.agentignore`
+- On-Demand Skills (`.agents/skills/`): `browser-testing`, `circuit-breaker`, `code-review`, `doc-governance`, `mcp-tooling`
+- Scratchpad (git-ignored): `workspace/` (`workspace/tmp/`, `workspace/audit/`)
