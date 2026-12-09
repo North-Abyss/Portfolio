@@ -1906,8 +1906,9 @@ ol {
 
 .update-card__header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-md);
+  gap: var(--space-sm) var(--space-md);
   padding: var(--space-md) var(--space-lg);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -1933,9 +1934,11 @@ ol {
 
 .update-card__badge {
   margin-left: auto;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-size: 0.65rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 0.25rem 0.6rem;
   border-radius: var(--radius-full);
