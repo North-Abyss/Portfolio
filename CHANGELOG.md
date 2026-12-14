@@ -2,6 +2,11 @@
 
 All notable changes to the Yuvanesh KS Portfolio project are documented in this file.
 
+## [1.4.3] - 2026-12-14
+
+### New Full-Stack Project — Eventide
+- **Added Eventide (`North-Abyss/event-ticket-booking`):** Added **Eventide** (FastAPI + file-backed SQLite with `BEGIN IMMEDIATE` atomic seat transactions + React/Tailwind SPA + `158` automated TDD tests) to `_data/data.js` (`filter: "web"`) and synchronized `Assets/resume-data.json`.
+
 ## [1.4.2] - 2026-12-06
 
 ### Portfolio Cleanup, Lazy Loading & Lighthouse Accessibility

@@ -529,6 +529,23 @@
       ]
     },
     {
+      "name": "Eventide",
+      "desc": "Full-stack Event Ticket Booking System built with strict Red-Green-Refactor TDD. FastAPI REST API with JWT & RBAC, file-backed SQLite using BEGIN IMMEDIATE atomic seat transactions, responsive React + Tailwind CSS SPA, and 158 automated tests (115 pytest + 43 Vitest) with CI.",
+      "url": "https://github.com/North-Abyss/event-ticket-booking",
+      "web_url": "https://github.com/North-Abyss/event-ticket-booking#readme",
+      "preview": "https://opengraph.githubassets.com/1/North-Abyss/event-ticket-booking",
+      "category": "Full-Stack Web / TDD",
+      "filter": "web",
+      "tags": [
+        "FastAPI",
+        "Python",
+        "React",
+        "Tailwind CSS",
+        "SQLite",
+        "TDD"
+      ]
+    },
+    {
       "name": "SkyPrognos",
       "desc": "Aviation fleet health & predictive maintenance platform forecasting turbofan Remaining Useful Life (RUL) with ~11.9 RMSE using NASA C-MAPSS telemetry, PyTorch neural models, and an interactive Digital Twin command center.",
       "url": "https://github.com/North-Abyss/SkyPrognos",
