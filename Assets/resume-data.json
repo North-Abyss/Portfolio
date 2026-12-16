@@ -12,6 +12,15 @@
   },
   "linkedin_posts": [
     {
+      "id": 42,
+      "title": "IRIS 2027 (Shaastra, IIT Madras) Update & Open-Source Iris-Image",
+      "icon": "science",
+      "desc": "My full paper for #IRIS27 (Shaastra, IIT Madras) wasn’t accepted, but getting the abstract selected and taking Iris-Image through peer review sharpened the work. The 72-parameter qutrit (d=3) VQC with 98.75% test accuracy remains open-source on GitHub.",
+      "url": "https://lnkd.in/p/dXz974eh",
+      "meta": "Dec 2026 • Research Update",
+      "tag": "IRIS27"
+    },
+    {
       "id": 41,
       "title": "SoundDeck v1.1.0: Native Linux C11 + PipeWire + GTK3 Audio Router",
       "icon": "graphic_eq",
