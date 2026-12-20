@@ -2,6 +2,14 @@
 
 All notable changes to the Yuvanesh KS Portfolio project are documented in this file.
 
+## [1.4.4] - 2026-12-20
+
+### Resume Accuracy Fixes (HR Review)
+- **Removed `C++` from all four resumes:** The candidate confirmed he does not know C++, while every variant listed it. Removed from `.html` source, regenered `.pdf`, and patched `.docx`/`.odt` XML in `tmp/Resume-Builds/`.
+- **Title scope:** `Flutter Internship Team Lead` → `Flutter Intern (Student Team Lead)` across all four variants to avoid title inflation while preserving the verified title root.
+- **Positioning:** "seeking 8th Semester Internship only" → "graduating 2027; open to full-time graduate roles and Jan-Jun 2027 internships."
+- **Canonical sync:** `Assets/Resume.pdf` rebuilt byte-for-byte from the Software/IT Intern variant; verified all five PDFs remain exactly 1 page.
+
 ## [1.4.3] - 2026-12-14
 
 ### New Full-Stack Project — Eventide
