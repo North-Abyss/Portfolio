@@ -447,6 +447,12 @@ window.PORTFOLIO_DATA = {
   ],
   "certifications": [
     {
+      "icon": "science",
+      "title": "IRIS 2027 — Abstract Selected (Iris-Image)",
+      "issuer": "Shaastra, IIT Madras",
+      "date": "Dec 2026"
+    },
+    {
       "icon": "developer_board",
       "title": "Finalist - Yi Future 6.0 Hackathon",
       "issuer": "Adhiyamaan College of Engineering, Hosur",
