@@ -499,6 +499,26 @@ window.PORTFOLIO_DATA = {
       "title": "Oracle Cloud Fundamentals",
       "issuer": "Oracle",
       "date": "2025"
+    },
+    {
+      "icon": "eco",
+      "title": "1M1B Green Internship — Completion Certificate",
+      "issuer": "1M1B Foundation (AICTE · Salesforce)",
+      "date": "Oct 2025"
+    },
+    {
+      "icon": "auto_awesome",
+      "title": "Google GenAI Hackathon (Hack2skill)",
+      "issuer": "Hack2skill",
+      "date": "Jan 2025",
+      "url": "https://certificate.hack2skill.com/user/genaidemystifyinglegaldocuments/2025H2S08GH-P801527"
+    },
+    {
+      "icon": "workspace_premium",
+      "title": "Deloitte Australia Job Simulations (Cyber, Tech & Data)",
+      "issuer": "Forage",
+      "date": "Jul 2025",
+      "url": "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/9PBTqmSxAf6zZTseP/udmxiyHeqYQLkTPvf_9PBTqmSxAf6zZTseP_NPRFQ9vPfTGagLKBg_1751897916223_completion_certificate.pdf"
     }
   ],
   "projects": [
