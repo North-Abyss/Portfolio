@@ -2,6 +2,14 @@
 
 All notable changes to the Yuvanesh KS Portfolio project are documented in this file.
 
+## [1.4.5] - 2026-12-29
+
+### Homepage Curation, SEO Overhaul & Verified Certifications
+- **Homepage De-Crowding (`1069f8c`):** Reduced featured project cards on `index.html` from 8 → 6 flagships (`Abyss Chat`, `SoundDeck`, `Universal UI Themes`, `Iris-Image`, `Trackify`, `Wave of Fate`) and LinkedIn update cards from 6 → 3 (`IRIS 2027`, `SoundDeck v1.1.0`, `Abyss Chat`). Added `IRIS 2027 — Abstract Selected (Iris-Image)` to `certifications`.
+- **Canonical Resume & Contact Cleanup (`1069f8c`):** Synced public `Assets/Resume.pdf` with `01-Online-NoPhone/Yuvanesh-KS-Software-Engineer.pdf` (no phone exposed, no `ONNX`, `Ranipet`, `SoundDeck v1.1.0`, `IRIS 2027`) and cleaned stale TODO comments / LinkedIn URLs in `Contact.html` and `index.html`.
+- **SEO & Knowledge Graph (`b299ff4`):** Refreshed `sitemap.xml` `lastmod` to `2026-12-27`, added explicit `<meta name="robots" content="index, follow">` across all 5 indexed pages, aligned `twitter:image` to `Assets/preview.png`, and enriched `index.html` JSON-LD `Person` schema (`Wellfound` in `sameAs`, `Ranipet/TN/IN` address, `memberOf: Indian Data Club (IDC) — AMCET Chapter`, focused `knowsAbout`).
+- **Verified Certifications (`28a323b`):** Audited `tmp/social-data/Certifications.csv` (14 entries) and added `1M1B Green Internship — Completion Certificate`, `Google GenAI Hackathon (Hack2skill)`, and grouped `Deloitte Australia Job Simulations (Forage)` to `_data/data.js` and `Assets/resume-data.json` (12 balanced cards total).
+
 ## [1.4.4] - 2026-12-20
 
 ### Resume Accuracy Fixes (HR Review)
